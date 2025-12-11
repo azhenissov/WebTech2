@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>BMI Calculator</h1>
+    <form id="bmiForm">
+      <div class="form-group">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" name="weight" step="0.1" min="0" placeholder="Enter your weight" required>
+      </div>
+      <div class="form-group">
+        <label for="height">Height (m)</label>
+        <input type="number" id="height" name="height" step="0.01" min="0" placeholder="Enter your height" required>
+      </div>
+      <button type="submit">Calculate BMI</button>
+    </form>
+
+    <div id="resultSection" class="result-section" style="display: none;">
+      <div id="resultBox" class="result-box">
+        <div>Your BMI</div>
+        <div class="bmi-value" id="bmiValue">0.00</div>
+        <div class="bmi-category" id="bmiCategory">Category</div>
+      </div>
+      <div class="details">
+        <div class="detail-item">
+          <span class="label">Weight:</span>
+          <span id="displayWeight">0</span> kg
+        </div>
+        <div class="detail-item">
+          <span class="label">Height:</span>
+          <span id="displayHeight">0</span> m
+        </div>
+        <div class="detail-item">
+          <span class="label">BMI Calculation:</span>
+          <span id="calculation">0 / (0²) = 0</span>
+        </div>
+      </div>
+      <button id="resetBtn" class="reset-btn">← Calculate Again</button>
+    </div>
+
+    <div class="info">
+      <p><strong>BMI Categories:</strong></p>
+      <ul>
+        <li><span class="category-box underweight"></span> Underweight: BMI &lt; 18.5</li>
+        <li><span class="category-box normal"></span> Normal: 18.5 ≤ BMI &lt; 24.9</li>
+        <li><span class="category-box overweight"></span> Overweight: 25 ≤ BMI &lt; 29.9</li>
+        <li><span class="category-box obese"></span> Obese: BMI ≥ 30</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
