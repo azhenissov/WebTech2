@@ -39,22 +39,9 @@ app.post('/api/calculate-bmi', (req, res) => {
   // BMI = weight (kg) / height² (m)
   const bmi = w / (h * h);
 
-  // Determine category
-  let category = '';
-  if (bmi < 18.5) {
-    category = 'Underweight';
-  } else if (bmi >= 18.5 && bmi < 24.9) {
-    category = 'Normal Weight';
-  } else if (bmi >= 25 && bmi < 29.9) {
-    category = 'Overweight';
-  } else {
-    category = 'Obese';
-  }
-
   // Return JSON response
   res.json({
     bmi: parseFloat(bmi.toFixed(2)),
-    category: category,
     weight: w,
     height: h,
     calculation: `${w} / (${h}²) = ${bmi.toFixed(2)}`
@@ -68,5 +55,6 @@ app.get('/api/health', (req, res) => {
 
 // Start server
 app.listen(port, () => {
+  console.log('BMI Calculator server is running at http://localhost:' + port);
   console.log("Press Ctrl+C to stop the server");
 });
